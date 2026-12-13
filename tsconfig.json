@@ -3,6 +3,6 @@
 	"include": [".astro/types.d.ts", "**/*"],
 	"exclude": ["dist"],
 	"compilerOptions": {
-		"types": ["vite-plugin-pwa/info", "vite-plugin-pwa/vanillajs"]
+		"types": ["@unplugin-pwa/core/info", "@unplugin-pwa/core/vanillajs"]
 	}
 }

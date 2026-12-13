@@ -3,14 +3,14 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 const articleSchema = z.object({
-	articleId: z.string().uuid(),
+	articleId: z.uuid(),
 	title: z.string(),
 	pubDate: z.date(),
 	description: z.string().optional(),
 });
 
 const testSchema = z.object({
-	testId: z.string().uuid(),
+	testId: z.uuid(),
 	title: z.string(),
 	description: z.string().optional(),
 });

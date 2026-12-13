@@ -1,7 +1,7 @@
 // @ts-check
 
 import sitemap from "@astrojs/sitemap";
-import AstroPWA from "@vite-pwa/astro";
+import { AstroPWAIntegration as AstroPWA } from "@vite-pwa/astro";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
@@ -28,14 +28,15 @@ export default defineConfig({
 			},
 		}),
 		AstroPWA({
-			strategies: "injectManifest",
+			strategies: "buildSW",
 			registerType: "prompt",
-			srcDir: "src",
-			filename: "sw.ts",
-			injectManifest: {
+			injectRegister: false,
+			filename: "sw.js",
+			buildSW: {
+				swSrc: "src/sw.ts",
 				globPatterns: ["**/*.{html,js,css,woff2,svg,ico}", "_astro/my-photo*.webp"],
-				maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
 			},
+			maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
 			manifest: {
 				name: "Психолог Илона Хоменко",
 				short_name: "Илона Хоменко",

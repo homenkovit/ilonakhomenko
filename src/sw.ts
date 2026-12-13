@@ -1,9 +1,9 @@
 /// <reference lib="webworker" />
 
-import { ExpirationPlugin } from "workbox-expiration";
-import { cleanupOutdatedCaches, precacheAndRoute } from "workbox-precaching";
-import { registerRoute } from "workbox-routing";
-import { CacheFirst } from "workbox-strategies";
+import { ExpirationPlugin } from "@vite-pwa/workbox-swkit/expiration";
+import { cleanupOutdatedCaches, precacheAndRoute } from "@vite-pwa/workbox-swkit/precaching";
+import { registerRoute } from "@vite-pwa/workbox-swkit/routing";
+import { CacheFirst } from "@vite-pwa/workbox-swkit/strategies";
 
 declare let self: ServiceWorkerGlobalScope;
 

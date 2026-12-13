@@ -113,29 +113,33 @@ const enPath = lang === "en" ? currentPath : altPath;
 			as="font"
 			type="font/woff2"
 		>
-		{lang === "ru" && <>
-		<link
-			rel="preload"
-			href="/fonts/inter-cyrillic-400-normal.woff2"
-			crossorigin
-			as="font"
-			type="font/woff2"
-		>
-		<link
-			rel="preload"
-			href="/fonts/inter-cyrillic-600-normal.woff2"
-			crossorigin
-			as="font"
-			type="font/woff2"
-		>
-		</>}
+		{lang === "ru" && (
+			<>
+				<link
+					rel="preload"
+					href="/fonts/inter-cyrillic-400-normal.woff2"
+					crossorigin
+					as="font"
+					type="font/woff2"
+				>
+				<link
+					rel="preload"
+					href="/fonts/inter-cyrillic-600-normal.woff2"
+					crossorigin
+					as="font"
+					type="font/woff2"
+				>
+			</>
+		)}
 
 		<link rel="icon" href="/favicon.ico" sizes="32x32">
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 		<link rel="apple-touch-icon" href="/apple-touch-favicon.png">
-		{lang === "en"
-			? <link rel="manifest" href="/manifest-en.webmanifest" />
-			: pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
+		{lang === "en" ? (
+			<link rel="manifest" href="/manifest-en.webmanifest" />
+		) : (
+			pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />
+		)}
 
 		<link rel="alternate" hreflang="ru" href={new URL(ruPath, siteUrl).href}>
 		<link rel="alternate" hreflang="en" href={new URL(enPath, siteUrl).href}>

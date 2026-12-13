@@ -18,10 +18,12 @@ const homeHref = getLocalizedPath("/", lang);
 ---
 
 <header class="header container">
-	<p class="title"><a href={homeHref} class="title-link">
-		{t("header.name")}
-		<span>{t("header.subtitle")}</span>
-	</a></p>
+	<p class="title">
+		<a href={homeHref} class="title-link">
+			{t("header.name")}
+			<span>{t("header.subtitle")}</span>
+		</a>
+	</p>
 
 	<div class="header-lang-switcher">
 		<LanguageSwitcher lang={lang} pathname={pathname} altPath={altPath} />

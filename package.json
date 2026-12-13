@@ -16,16 +16,16 @@
 		"prepare": "simple-git-hooks"
 	},
 	"dependencies": {
-		"@astrojs/sitemap": "^3.7.0",
-		"@vite-pwa/astro": "^1.2.0",
-		"astro": "^5.17.2",
+		"@astrojs/sitemap": "^3.7.8",
+		"@vite-pwa/astro": "^2.0.5",
+		"astro": "^7.5.1",
 		"netlify-plugin-csp-generator": "^1.6.1"
 	},
 	"devDependencies": {
-		"@astrojs/check": "^0.9.8",
-		"@biomejs/biome": "2.3.15",
-		"simple-git-hooks": "^2.11.1",
-		"workbox-precaching": "^7.4.0"
+		"@astrojs/check": "^0.9.12",
+		"@biomejs/biome": "2.6.11",
+		"@vite-pwa/workbox-swkit": "^8.0.15",
+		"simple-git-hooks": "^2.14.0"
 	},
 	"simple-git-hooks": {
 		"pre-commit": "npm run lint && npm run check:types"

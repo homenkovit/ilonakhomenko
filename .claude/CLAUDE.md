@@ -70,8 +70,9 @@ File-based routing in `src/pages/[...locale]/`:
 - Lazy-loaded embedded booking widget
 
 ### PWA
-- `@vite-pwa/astro` with `injectManifest` strategy
-- Service worker in `src/sw.ts` (workbox-precaching, networkFirst for pages, cacheFirst for assets)
+- `@vite-pwa/astro` v2 with `buildSW` strategy (`swSrc: "src/sw.ts"`, output `sw.js`)
+- Service worker in `src/sw.ts` (`@vite-pwa/workbox-swkit/*` modules, networkFirst for pages, cacheFirst for assets)
+- Registration in `src/scripts/pwa.ts` via `virtual:pwa-register` (`injectRegister: false`)
 - Configured in `astro.config.mjs`
 
 ### SEO

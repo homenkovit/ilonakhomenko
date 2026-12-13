@@ -25,54 +25,56 @@ const slideOf = (current: number) =>
 		.replace("{total}", String(totalSlides));
 ---
 
-<div
+<section
 	class="carousel"
-	role="region"
 	aria-label={t("carousel.label")}
 	aria-roledescription="carousel"
 	data-mode={mode}
 	data-slide-of-template={t("carousel.slideOf")}
 >
 	<div class="carousel-main">
-		<button class="nav-button" aria-label={t("carousel.prev")} data-action="prev" disabled>
+		<button
+			type="button"
+			class="nav-button"
+			aria-label={t("carousel.prev")}
+			data-action="prev"
+			disabled
+		>
 			<Icon name="arrow-prev-lg" size={104} />
 		</button>
 
 		<div class="carousel-viewport">
 			<div class="carousel-track" aria-live="polite">
 				{images.map((image, index) => (
-            <div
-              class="carousel-slide"
-              role="group"
-              aria-roledescription="slide"
-              aria-label={slideOf(index + 1)}
-              aria-hidden={index !== 0 ? "true" : undefined}
-              inert={index !== 0 ? true : undefined}
-              data-slide-index={index}
-            >
-              {mode === "inline" ? (
-                <button
-                  class="slide-button"
-                  aria-label={t("carousel.openFullscreen").replace("{alt}", image.alt)}
-                  data-action="open-modal"
-                  data-slide-index={index}
-                >
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    width={472}
-                    loading="lazy"
-                  />
-                </button>
-              ) : (
-                <Image src={image.src} alt={image.alt} loading="lazy" />
-              )}
-            </div>
-          ))}
+					<div
+						class="carousel-slide"
+						role="group"
+						aria-roledescription="slide"
+						aria-label={slideOf(index + 1)}
+						aria-hidden={index !== 0 ? "true" : undefined}
+						inert={index !== 0 ? true : undefined}
+						data-slide-index={index}
+					>
+						{mode === "inline" ? (
+							<button
+								type="button"
+								class="slide-button"
+								aria-label={t("carousel.openFullscreen").replace("{alt}", image.alt)}
+								data-action="open-modal"
+								data-slide-index={index}
+							>
+								<Image src={image.src} alt={image.alt} width={472} loading="lazy" />
+							</button>
+						) : (
+							<Image src={image.src} alt={image.alt} loading="lazy" />
+						)}
+					</div>
+				))}
 			</div>
 		</div>
 
 		<button
+			type="button"
 			class="nav-button"
 			aria-label={t("carousel.next")}
 			data-action="next"
@@ -83,23 +85,19 @@ const slideOf = (current: number) =>
 	</div>
 
 	<span class="counter" aria-live="polite">{slideOf(1)}</span>
-</div>
+</section>
 
 {mode === "inline" && (
-    <dialog
-      id="certificate-modal"
-      class="carousel-modal"
-      aria-label={t("carousel.fullscreenLabel")}
-    >
-      <button class="close-modal-button" aria-label={t("carousel.close")}>
-        <Icon name="close" size={44} />
-      </button>
+	<dialog id="certificate-modal" class="carousel-modal" aria-label={t("carousel.fullscreenLabel")}>
+		<button type="button" class="close-modal-button" aria-label={t("carousel.close")}>
+			<Icon name="close" size={44} />
+		</button>
 
-      <div class="modal-content">
-        <Astro.self images={images} lang={lang} mode="modal" />
-      </div>
-    </dialog>
-  )}
+		<div class="modal-content">
+			<Astro.self images={images} lang={lang} mode="modal" />
+		</div>
+	</dialog>
+)}
 
 <style>
 .carousel-main {
