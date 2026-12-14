@@ -42,7 +42,9 @@ const t = useTranslations(lang);
 const { Content } = await render(article);
 const pageTitle = `${t("articles.prefix")} "${article.data.title}"`;
 const dateLocale = lang === "ru" ? "ru-RU" : "en-US";
-const pubDate = article.data.pubDate.toLocaleDateString(dateLocale).replaceAll(".", "/");
+const pubDate = article.data.pubDate
+	.toLocaleDateString(dateLocale, { timeZone: "Europe/Amsterdam" })
+	.replaceAll(".", "/");
 
 const articleDescription =
 	article.data.description || `${t("articles.prefix")} "${article.data.title}"`;
