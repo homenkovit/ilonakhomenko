@@ -1,7 +1,7 @@
 ---
 articleId: "bfc17217-f2d9-4c16-a591-d363efb68896"
 title: "What helps prevent burnout, or cope with it once it has started? (part 2)"
-pubDate: 2026-12-10
+pubDate: 2026-12-10T12:00:00Z
 description: "In the second article, we'll discuss how you can help yourself cope with burnout and prevent it."
 ---
 
