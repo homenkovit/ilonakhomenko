@@ -14,7 +14,7 @@ const articlesPath = getLocalizedPath("/articles", lang);
 const collectionName = lang === "en" ? "articlesEn" : "articlesRu";
 const articles = (await getCollection(collectionName))
 	.sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf())
-	.slice(0, 3);
+	.slice(-3);
 ---
 
 <section class="articles container">
