@@ -1,4 +1,5 @@
 ---
+import { createHash } from "node:crypto";
 import { pwaInfo } from "virtual:pwa-info";
 import Footer from "../components/shared/Footer.astro";
 import Header from "../components/shared/Header.astro";
@@ -9,6 +10,7 @@ import "../styles/global.css";
 import AppointmentDialog from "../components/shared/AppointmentDialog.astro";
 import type { Lang } from "../i18n/utils";
 import { getLocalizedPath, useTranslations } from "../i18n/utils";
+import themeInit from "../scripts/theme-init.js?raw";
 
 interface ArticleJsonLd {
 	title: string;
@@ -66,34 +68,15 @@ const altPath = altPathOverride ?? getLocalizedPath(Astro.url.pathname, altLang)
 const currentPath = getLocalizedPath(Astro.url.pathname, lang);
 const ruPath = lang === "ru" ? currentPath : altPath;
 const enPath = lang === "en" ? currentPath : altPath;
+
+// Astro CSP does not hash is:inline scripts, so register the theme script hash manually
+Astro.csp?.insertScriptHash(`sha256-${createHash("sha256").update(themeInit).digest("base64")}`);
 ---
 
 <html lang={lang}>
 	<head>
 		<meta charset="utf-8">
-		<script is:inline>
-		(() => {
-			const saved = localStorage.getItem("theme");
-			if (saved === "dark" || saved === "light") {
-				document.documentElement.setAttribute("data-theme", saved);
-				document.documentElement.style.colorScheme = saved;
-			} else {
-				document.documentElement.removeAttribute("data-theme");
-				document.documentElement.style.colorScheme = window.matchMedia(
-					"(prefers-color-scheme: dark)",
-				).matches
-					? "dark"
-					: "light";
-			}
-			const active = saved === "dark" || saved === "light" ? saved : "auto";
-			document.querySelectorAll(".theme-switcher button").forEach((btn) => {
-				btn.setAttribute(
-					"aria-checked",
-					btn.getAttribute("data-theme-value") === active ? "true" : "false",
-				);
-			});
-		})();
-		</script>
+		<script is:inline set:html={themeInit} />
 
 		<meta name="viewport" content="width=device-width">
 		<meta name="color-scheme" content="light dark">

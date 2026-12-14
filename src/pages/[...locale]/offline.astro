@@ -18,11 +18,15 @@ const t = useTranslations(lang);
 		<div class="offline__icon" aria-hidden="true">📡</div>
 		<h1 class="page-title">{t("offline.title")}</h1>
 		<p class="offline__description">{t("offline.description")}</p>
-		<button type="button" class="offline__button" onclick="location.reload()">
+		<button type="button" class="offline__button">
 			{t("offline.retry")}
 		</button>
 	</div>
 </BaseLayout>
+
+<script>
+document.querySelector(".offline__button")?.addEventListener("click", () => location.reload());
+</script>
 
 <style>
 .offline {

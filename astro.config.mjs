@@ -6,6 +6,24 @@ import { defineConfig } from "astro/config";
 
 export default defineConfig({
 	site: "https://ilonakhomenko.com",
+	security: {
+		csp: {
+			scriptDirective: {
+				resources: ["'self'", "https://app.cal.com"],
+			},
+			styleDirective: {
+				resources: ["'self'", "'unsafe-inline'"],
+			},
+			directives: [
+				"default-src 'self'",
+				"connect-src 'self' https://*.cal.com https://*.cal.eu",
+				"frame-src 'self' https://*.cal.com https://cal.eu https://*.cal.eu",
+				"img-src 'self'",
+				"font-src 'self'",
+				"manifest-src 'self'",
+			],
+		},
+	},
 	image: {
 		layout: "constrained",
 	},
