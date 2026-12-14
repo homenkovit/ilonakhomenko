@@ -1,6 +1,6 @@
 ---
 articleId: "42680724-ed44-4291-892e-1a115ad1be3f"
-title: "What Is Burnout? Key Terms and How It Shows Up"
+title: "What Is Burnout? Key Terms and How It Shows Up (part 1)"
 pubDate: 2026-12-10T10:00:00Z
 description: "The first article examines the concept of burnout itself, its causes, and its symptoms."
 ---

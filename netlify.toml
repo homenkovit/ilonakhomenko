@@ -39,6 +39,17 @@
   to = "/articles/kak-svyazany-zapakhi-i-oshchushchenie-bezopasnosti"
   status = 301
 
+# EN articles: transliterated Russian slugs → English slugs
+[[redirects]]
+  from = "/en/articles/chto-takoe-vygoranie-osnovnaya-terminologiya-i-v-chyom-ono-proyavlyaetsya-chast-1"
+  to = "/en/articles/what-is-burnout-key-terms-and-how-it-shows-up-part-1"
+  status = 301
+
+[[redirects]]
+  from = "/en/articles/chto-pomogaet-predotvratit-vygoranie-ili-spravitsya-s-nim-esli-ono-uzhe-vozniklo-chast-2"
+  to = "/en/articles/what-helps-prevent-burnout-or-cope-with-it-once-it-has-started-part-2"
+  status = 301
+
 # Tests: old English slugs → new transliterated Russian slugs
 [[redirects]]
   from = "/tests/beck-depression-scale"
