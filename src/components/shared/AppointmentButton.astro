@@ -11,7 +11,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<button class="appointment-button" aria-label={t("button.appointment")}>
+<button type="button" class="appointment-button" aria-label={t("button.appointment")}>
 	<span>{t("button.appointment")}</span>
 	<Icon name="calendar" />
 </button>

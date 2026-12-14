@@ -17,7 +17,9 @@ const items = faqItems[lang];
 	<TitleTag class="page-subtitle">{t("section.faq.title")}</TitleTag>
 	{items.map((item) => (
 		<details class="faq__item">
-			<summary><h3>{item.question}</h3></summary>
+			<summary>
+				<h3>{item.question}</h3>
+			</summary>
 			<p set:html={item.answer}></p>
 		</details>
 	))}
