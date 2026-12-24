@@ -16,8 +16,9 @@ npm run format   # Format with Biome
 ## Architecture
 
 ### Content System
-- **Articles**: Markdown files in `src/data/articles/{ru,en}/*.md` with frontmatter (title, pubDate)
-- **Tests**: Markdown files in `src/data/tests/{ru,en}/*.md` paired with JSON data files containing questions and scoring logic
+- **Articles**: Markdown files in `src/data/articles/{ru,en}/*.md` with frontmatter (`articleId`, `title`, `pubDate`, optional `description`)
+- **Tests**: Markdown files in `src/data/tests/{ru,en}/*.md` with frontmatter (`testId`, `title`, optional `description`), paired with JSON data files containing questions and scoring logic
+- RU and EN versions have different file names (slugs) and are linked by the same `articleId` or `testId`
 - **Page content**: Localized page text in `src/data/pages/*.ts` (exported as `Record<Lang, ...>`)
 - **FAQ**: Structured data in `src/data/faq.ts` (keyed by locale)
 - Content collections configured in `src/content.config.ts` (separate collections per locale: `articlesRu`, `articlesEn`, `testsRu`, `testsEn`)
@@ -42,7 +43,7 @@ Module structure in `src/scripts/test-runner/`:
 ### Assets
 - `src/assets/images/` — images processed by Astro (optimization)
 - `public/images/` — article and test covers (webp, multiple sizes)
-- `public/fonts/` — Inter Cyrillic (woff2, 400/600)
+- `public/fonts/` — Inter Cyrillic and Latin (woff2, 400/600)
 - `public/` — favicon set, og-image.png, icons.svg
 
 ### i18n
@@ -89,7 +90,7 @@ File-based routing in `src/pages/[...locale]/`:
 
 ## Environment
 - No `.env` files used
-- `import.meta.env.SITE` with fallback to `https://ilonakhomenko.com` (used in SEO, JsonLd, article/test pages)
+- `import.meta.env.SITE`, no fallback (used in SEO, JsonLd, article/test pages)
 - Site URL is set in `astro.config.mjs` (`site:` field)
 
 ## Testing

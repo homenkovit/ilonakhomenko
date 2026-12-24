@@ -1,6 +1,6 @@
 ---
 name: translate
-description: "Translate website content (articles and psychological tests) from Russian to English. Use this skill when the user wants to translate content, add English versions of articles or tests, work on i18n/localization of site content, or mentions /translate. Triggers on: translating articles, translating tests, adding English content, i18n, localization, creating en/ versions."
+description: "Translate the site's articles and psychological tests from Russian to English. Use when the user wants English versions of site content or mentions /translate."
 ---
 
 # Translate Skill
@@ -31,13 +31,13 @@ Arguments can be combined: `articles --force` re-translates all articles.
 - **Tests (RU):** `src/data/tests/ru/*.md` + `src/data/tests/ru/*.json`
 - **Tests (EN):** `src/data/tests/en/*.md` + `src/data/tests/en/*.json`
 
-English file names must match Russian ones exactly (same slug).
+The two versions have different file names and are linked by the same `articleId` (articles) or `testId` (tests) in the frontmatter. Name a new English file with a slug made from its English title (`chronic-pain.md`). A test's `.md` and `.json` share one slug. If an English version already exists, keep its file name.
 
 ## Step-by-step process
 
 1. **Determine scope** — parse arguments to decide what to translate (articles, tests, or both) and whether `--force` is set.
 
-2. **Find untranslated files** — list files in `ru/` directories and check which ones are missing from `en/`. If `--force`, treat all `ru/` files as candidates.
+2. **Find untranslated files** — list the `articleId` and `testId` values in `ru/` and check which ones have no file with the same ID in `en/`. Do not compare file names. If `--force`, treat all `ru/` files as candidates.
 
 3. **For each file, translate according to its type** (see rules below).
 
@@ -60,6 +60,7 @@ This is professional psychological content for a therapist's website. The transl
 
 ```yaml
 ---
+articleId: "..."           # copy unchanged; tests have testId instead
 title: "Translate this"
 pubDate: 2025-11-03        # DO NOT change
 description: "Translate this"
@@ -70,12 +71,12 @@ headings, bold, italics, lists, links, line breaks, emoji usage.
 ```
 
 - Translate: `title`, `description`, and the entire markdown body
-- Preserve: `pubDate` value unchanged, all markdown formatting, heading levels, list structure
+- Preserve: `articleId` and `pubDate` values unchanged, all markdown formatting, heading levels, list structure
 - Keep any URLs in links unchanged
 
 ### Test description files (`.md`)
 
-Same rules as articles — translate `title`, `description` (in frontmatter), and the markdown body (usually test instructions).
+Same rules as articles — translate `title`, `description` (in frontmatter), and the markdown body (usually test instructions). Copy `testId` unchanged; tests have no `pubDate`.
 
 ### Test data files (`.json`)
 
@@ -86,7 +87,7 @@ These contain the actual test questions, answer options, and scoring interpretat
 | Field path | Example |
 |------------|---------|
 | `options[].text` | `"Совершенно не согласен"` → `"Strongly disagree"` |
-| `questions[]` | Each question string |
+| `questions[]` | Each question string, or `text` and `options[].text` when the question is an object with its own options |
 | `scoring.ranges[].label` | (sum scoring) Interpretation text |
 | `scoring.groups[].name` | (groups scoring) Group name |
 | `scoring.groups[].positive` | (groups scoring) Positive interpretation |
@@ -96,7 +97,7 @@ These contain the actual test questions, answer options, and scoring interpretat
 
 **What NOT to translate (leave unchanged):**
 
-- `options[].value` — numeric scores
+- `options[].value`, including inside questions — numeric scores
 - `scoring.type` — scoring algorithm identifier
 - `scoring.ranges[].max` — numeric thresholds
 - `scoring.groups[].questions` — question index arrays
@@ -111,7 +112,7 @@ These contain the actual test questions, answer options, and scoring interpretat
 
 Many of the tests on this site are standardized psychological instruments with established English translations. Use the **official/standard English names and terminology** where they exist:
 
-- Шкала депрессии Бэка → Beck Depression Inventory (BDI)
+- Шкала тревоги Бэка → Beck Anxiety Inventory (BAI)
 - Шкала дисфункциональных убеждений Бернса → Burns Dysfunctional Attitude Scale
 - Шкала социальной тревожности Лейбовица → Liebowitz Social Anxiety Scale (LSAS)
 - Пятифакторный опросник осознанности FFMQ → Five Facet Mindfulness Questionnaire (FFMQ)

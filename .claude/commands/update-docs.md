@@ -24,9 +24,6 @@ Read the current `.claude/CLAUDE.md` and then explore the actual project structu
 
 ## Rules
 
-- Do NOT rewrite the entire file — only fix what's wrong.
-- Do NOT change formatting conventions (heading levels, code block style, etc.).
-- Do NOT remove sections unless the described feature no longer exists.
+- Do not remove sections unless the described feature no longer exists.
 - Add new sections only if significant new architecture was introduced (new directories, integrations, major features).
 - Keep descriptions concise — match the style of existing content.
-- Run `npm run build` after changes to verify nothing is broken (only if code-related sections were updated).
